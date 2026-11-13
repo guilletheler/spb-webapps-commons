@@ -18,6 +18,7 @@
 		<apache.commons.collections4.version>4.5.0</apache.commons.collections4.version>
 		<spring.data.jpa.version>4.1.2</spring.data.jpa.version>
 		<spring.security.core.version>7.1.2</spring.security.core.version>
+		<spring.web.version>7.0.7</spring.web.version>
 		<jakarta.persistence.api.version>3.2.0</jakarta.persistence.api.version>
 		<lombok.version>1.18.48</lombok.version>
 		<jackson.version>3.1.7</jackson.version>
@@ -38,26 +39,16 @@
 		</dependencies>
 	</dependencyManagement>
 	<dependencies>
+
+		<!-- https://mvnrepository.com/artifact/jakarta.persistence/jakarta.persistence-api -->
 		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<version>${lombok.version}</version>
-			<scope>provided</scope>
+			<groupId>jakarta.persistence</groupId>
+			<artifactId>jakarta.persistence-api</artifactId>
+			<version>${jakarta.persistence.api.version}</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
-		<dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-lang3</artifactId>
-			<version>${apache.commons.lang3.version}</version>
-			<scope>provided</scope>
-		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
-		<dependency>
-			<groupId>org.apache.commons</groupId>
-			<artifactId>commons-collections4</artifactId>
-			<version>${apache.commons.collections4.version}</version>
-			<scope>provided</scope>
-		</dependency>
+
+		<!-- Spring -->
+
 		<!-- https://mvnrepository.com/artifact/org.springframework.data/spring-data-jpa -->
 		<dependency>
 			<groupId>org.springframework.data</groupId>
@@ -72,12 +63,39 @@
 			<version>${spring.security.core.version}</version>
 			<scope>provided</scope>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/jakarta.persistence/jakarta.persistence-api -->
+		<!-- https://mvnrepository.com/artifact/org.springfram/spring-web -->
 		<dependency>
-			<groupId>jakarta.persistence</groupId>
-			<artifactId>jakarta.persistence-api</artifactId>
-			<version>${jakarta.persistence.api.version}</version>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-web</artifactId>
+			<version>${spring.web.version}</version>
+			<scope>provided</scope>
 		</dependency>
+
+		<!-- Fin Spring -->
+
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+
+		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>${apache.commons.lang3.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-collections4 -->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-collections4</artifactId>
+			<version>${apache.commons.collections4.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
 		<!-- https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
 		<dependency>
 			<groupId>tools.jackson.core</groupId>
@@ -85,19 +103,9 @@
 			<version>${jackson.version}</version>
 			<scope>provided</scope>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/javassist/javassist -->
-		<!-- https://mvnrepository.com/artifact/net.bytebuddy/byte-buddy-dep -->
-		<!-- <dependency>
-			<groupId>net.bytebuddy</groupId>
-			<artifactId>byte-buddy</artifactId>
-			<version>1.12.18</version>
-		</dependency> -->
-		<!-- https://mvnrepository.com/artifact/commons-beanutils/commons-beanutils -->
-		<dependency>
-			<groupId>commons-beanutils</groupId>
-			<artifactId>commons-beanutils</artifactId>
-			<version>1.11.0</version>
-		</dependency>
+
+		<!-- Compression -->
+
 		<!-- https://mvnrepository.com/artifact/org.xerial.snappy/snappy-java -->
 		<dependency>
 			<groupId>org.xerial.snappy</groupId>
@@ -111,13 +119,7 @@
 			<version>${tukaani.xz.version}</version>
 		</dependency>
 
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>spring-web</artifactId>
-			<version>6.2.2</version>
-			<scope>provided</scope>
-		</dependency>
-
+		<!-- Fin Compression -->
 
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
