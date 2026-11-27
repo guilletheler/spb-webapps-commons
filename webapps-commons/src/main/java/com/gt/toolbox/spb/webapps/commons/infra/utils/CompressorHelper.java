@@ -12,8 +12,9 @@ import org.tukaani.xz.LZMA2Options;
 import org.tukaani.xz.XZInputStream;
 import org.tukaani.xz.XZOutputStream;
 import org.xerial.snappy.Snappy;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * A comprehensive utility class for object serialization, compression, and encoding.
@@ -51,9 +52,8 @@ public final class CompressorHelper {
         GZIP, SNAPPY, LZMA
     }
 
-    // ObjectMapper is thread-safe. It's configured to handle Java 8 time types.
-    private static final ObjectMapper objectMapper = new ObjectMapper()
-            .registerModule(new JavaTimeModule());
+    // ObjectMapper is thread-safe. Jackson 3 includes Java time support natively.
+    private static final ObjectMapper objectMapper = JsonMapper.builder().build();
 
     /**
      * Private constructor to prevent instantiation of this utility class.
@@ -118,7 +118,7 @@ public final class CompressorHelper {
             // 2. Compress the JSON bytes using the selected algorithm
             byte[] compressedBytes = compress(jsonBytes, compressionType);
             return compressedBytes;
-        } catch (IOException e) {
+        } catch (IOException | JacksonException e) {
             // This catches exceptions from ObjectMapper and Snappy.
             throw new CompressionException("Failed to convert object to compressed byte[]",
                     e);
@@ -167,7 +167,7 @@ public final class CompressorHelper {
 
             // 3. Deserialize JSON string back to an object
             return objectMapper.readValue(decompressedBytes, targetType);
-        } catch (IOException | IllegalArgumentException e) {
+        } catch (IOException | IllegalArgumentException | JacksonException e) {
             throw new CompressionException("Failed to convert compressed Base64 string to object",
                     e);
         }

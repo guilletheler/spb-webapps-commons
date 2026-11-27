@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.gt.toolbox</groupId>
 	<artifactId>spb-webapps-commons</artifactId>
-	<version>4.0.3</version>
+	<version>4.0.4</version>
 	<description>webapps commons para spring 4 y java 21</description>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -18,7 +18,7 @@
 		<spring.security.core.version>7.1.1</spring.security.core.version>
 		<jakarta.persistence.api.version>3.2.0</jakarta.persistence.api.version>
 		<lombok.version>1.18.48</lombok.version>
-		<jackson.version>2.22.3</jackson.version>
+		<jackson.version>3.1.8</jackson.version>
 		<jackson.annotations.version>2.22</jackson.annotations.version>
 		<junit-bom.version>5.13.4</junit-bom.version>
 		<snappy.version>1.1.10.7</snappy.version>
@@ -85,15 +85,10 @@
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
+			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
 			<version>${jackson.version}</version>
 			<scope>provided</scope>
-		</dependency>
-		<dependency>
-			<groupId>com.fasterxml.jackson.datatype</groupId>
-			<artifactId>jackson-datatype-jsr310</artifactId>
-			<version>${jackson.version}</version>
 		</dependency>
 		<!-- https://mvnrepository.com/artifact/javassist/javassist -->
 		<!-- https://mvnrepository.com/artifact/net.bytebuddy/byte-buddy-dep -->
